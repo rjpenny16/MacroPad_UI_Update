@@ -43,9 +43,16 @@
             tsLayout = new System.Windows.Forms.ToolStripMenuItem();
             toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
             tsAbout = new System.Windows.Forms.ToolStripMenuItem();
+            tsHelp = new System.Windows.Forms.ToolStripMenuItem();
             timer1 = new System.Windows.Forms.Timer(components);
             tsSetParams = new System.Windows.Forms.ToolStripMenuItem();
             tsSend2 = new System.Windows.Forms.ToolStripMenuItem();
+            pnlWorkflow = new System.Windows.Forms.Panel();
+            lblWorkflowTitle = new System.Windows.Forms.Label();
+            lblStep1 = new System.Windows.Forms.Label();
+            lblStep2 = new System.Windows.Forms.Label();
+            lblStep3 = new System.Windows.Forms.Label();
+            lblStep4 = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)splitContainer1).BeginInit();
             splitContainer1.Panel1.SuspendLayout();
             splitContainer1.Panel2.SuspendLayout();
@@ -55,11 +62,11 @@
             statusStrip1.SuspendLayout();
             menuStrip1.SuspendLayout();
             SuspendLayout();
-            // 
+            //
             // splitContainer1
-            // 
+            //
             splitContainer1.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
-            splitContainer1.Location = new System.Drawing.Point(0, 75);
+            splitContainer1.Location = new System.Drawing.Point(0, 145);
             splitContainer1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             splitContainer1.Name = "splitContainer1";
             splitContainer1.Orientation = System.Windows.Forms.Orientation.Horizontal;
@@ -172,7 +179,7 @@
             // 
             menuStrip1.AutoSize = false;
             menuStrip1.ImageScalingSize = new System.Drawing.Size(32, 32);
-            menuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] { tsSend, tsLayout, toolStripSeparator1, tsAbout });
+            menuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] { tsSend, tsLayout, toolStripSeparator1, tsHelp, tsAbout });
             menuStrip1.Location = new System.Drawing.Point(0, 0);
             menuStrip1.Name = "menuStrip1";
             menuStrip1.Padding = new System.Windows.Forms.Padding(13, 4, 0, 4);
@@ -204,9 +211,9 @@
             // 
             toolStripSeparator1.Name = "toolStripSeparator1";
             toolStripSeparator1.Size = new System.Drawing.Size(6, 60);
-            // 
+            //
             // tsAbout
-            // 
+            //
             tsAbout.AutoSize = false;
             tsAbout.Image = Properties.Resources.about;
             tsAbout.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
@@ -214,9 +221,18 @@
             tsAbout.Size = new System.Drawing.Size(28, 28);
             tsAbout.ToolTipText = "About";
             tsAbout.Click += tsAbout_Click;
-            // 
+            //
+            // tsHelp
+            //
+            tsHelp.AutoSize = false;
+            tsHelp.Name = "tsHelp";
+            tsHelp.Size = new System.Drawing.Size(28, 28);
+            tsHelp.Text = "?";
+            tsHelp.ToolTipText = "Help & Shortcuts (F1)";
+            tsHelp.Click += tsHelp_Click;
+            //
             // timer1
-            // 
+            //
             timer1.Enabled = true;
             timer1.Interval = 1000;
             timer1.Tick += Tick;
@@ -227,20 +243,75 @@
             tsSetParams.Size = new System.Drawing.Size(359, 44);
             tsSetParams.Text = "Set parameters";
             tsSetParams.Click += tsSetParams_Click;
-            // 
+            //
             // tsSend2
-            // 
+            //
             tsSend2.Name = "tsSend2";
             tsSend2.ShortcutKeys = System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.S;
             tsSend2.Size = new System.Drawing.Size(359, 44);
             tsSend2.Text = "Send";
             tsSend2.Click += tsSend_Click;
-            // 
+            //
+            // pnlWorkflow
+            //
+            pnlWorkflow.BackColor = System.Drawing.Color.FromArgb(240, 248, 255);
+            pnlWorkflow.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            pnlWorkflow.Location = new System.Drawing.Point(0, 68);
+            pnlWorkflow.Name = "pnlWorkflow";
+            pnlWorkflow.Size = new System.Drawing.Size(1978, 75);
+            pnlWorkflow.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            pnlWorkflow.Controls.Add(lblWorkflowTitle);
+            pnlWorkflow.Controls.Add(lblStep1);
+            pnlWorkflow.Controls.Add(lblStep2);
+            pnlWorkflow.Controls.Add(lblStep3);
+            pnlWorkflow.Controls.Add(lblStep4);
+            //
+            // lblWorkflowTitle
+            //
+            lblWorkflowTitle.AutoSize = true;
+            lblWorkflowTitle.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            lblWorkflowTitle.Location = new System.Drawing.Point(10, 10);
+            lblWorkflowTitle.Name = "lblWorkflowTitle";
+            lblWorkflowTitle.Text = "Quick Start:";
+            //
+            // lblStep1
+            //
+            lblStep1.AutoSize = true;
+            lblStep1.Location = new System.Drawing.Point(10, 35);
+            lblStep1.Name = "lblStep1";
+            lblStep1.Text = "① Connect device";
+            lblStep1.ForeColor = System.Drawing.Color.Gray;
+            //
+            // lblStep2
+            //
+            lblStep2.AutoSize = true;
+            lblStep2.Location = new System.Drawing.Point(200, 35);
+            lblStep2.Name = "lblStep2";
+            lblStep2.Text = "② Select key/button";
+            lblStep2.ForeColor = System.Drawing.Color.Gray;
+            //
+            // lblStep3
+            //
+            lblStep3.AutoSize = true;
+            lblStep3.Location = new System.Drawing.Point(420, 35);
+            lblStep3.Name = "lblStep3";
+            lblStep3.Text = "③ Configure function";
+            lblStep3.ForeColor = System.Drawing.Color.Gray;
+            //
+            // lblStep4
+            //
+            lblStep4.AutoSize = true;
+            lblStep4.Location = new System.Drawing.Point(660, 35);
+            lblStep4.Name = "lblStep4";
+            lblStep4.Text = "④ Send to device (Ctrl+S)";
+            lblStep4.ForeColor = System.Drawing.Color.Gray;
+            //
             // MainForm
-            // 
+            //
             AutoScaleDimensions = new System.Drawing.SizeF(13F, 32F);
             AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             ClientSize = new System.Drawing.Size(1978, 2086);
+            Controls.Add(pnlWorkflow);
             Controls.Add(statusStrip1);
             Controls.Add(menuStrip1);
             Controls.Add(splitContainer1);
@@ -275,6 +346,7 @@
         private System.Windows.Forms.ToolStripMenuItem tsLayout;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator1;
         private System.Windows.Forms.ToolStripMenuItem tsAbout;
+        private System.Windows.Forms.ToolStripMenuItem tsHelp;
         private Controls.Visual.KeyboardVisual keyboardVisual1;
         private System.Windows.Forms.GroupBox groupBox1;
         private Controls.Compound.KeyboardFunction keyboardFunction1;
@@ -283,5 +355,11 @@
         private System.Windows.Forms.TextBox textBox1;
         private System.Windows.Forms.ToolStripMenuItem tsSetParams;
         private System.Windows.Forms.ToolStripMenuItem tsSend2;
+        private System.Windows.Forms.Panel pnlWorkflow;
+        private System.Windows.Forms.Label lblWorkflowTitle;
+        private System.Windows.Forms.Label lblStep1;
+        private System.Windows.Forms.Label lblStep2;
+        private System.Windows.Forms.Label lblStep3;
+        private System.Windows.Forms.Label lblStep4;
     }
 }

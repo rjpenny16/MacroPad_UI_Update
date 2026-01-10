@@ -162,5 +162,25 @@ namespace RSoft.MacroPad.Controls.Compound
         {
             keyTab1.StopRecording();
         }
+
+        public void SelectTab(int index)
+        {
+            // 0 = LED, 1 = Key Sequence, 2 = Media, 3 = Mouse
+            switch (index)
+            {
+                case 0:
+                    Function = SetFunction.LED;
+                    break;
+                case 1:
+                    Function = SetFunction.KeySequence;
+                    break;
+                case 2:
+                    Function = SetFunction.MediaKey;
+                    break;
+                case 3:
+                    Function = SetFunction.Mouse;
+                    break;
+            }
+        }
     }
 }

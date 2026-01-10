@@ -39,6 +39,14 @@ namespace RSoft.MacroPad.Forms
 
             InitializeLayouts();
             InitializeUsb();
+            InitializeWorkflow();
+
+            // Enable keyboard shortcuts
+            this.KeyPreview = true;
+            this.KeyDown += MainForm_KeyDown;
+
+            // Update workflow when visual selection changes
+            keyboardVisual1.FunctionSelected += (s, e) => UpdateWorkflowSteps();
         }
 
 
@@ -62,6 +70,7 @@ namespace RSoft.MacroPad.Forms
                 lblCommStatus.Text = $"Connected: ({_usb.VendorId}:{_usb.ProductId}) Protocol: {_usb.ProtocolType}.id{_usb.Version}";
 
                 ShowDisclaimerIfNeeded();
+                UpdateWorkflowSteps();
             };
         }
 
@@ -179,5 +188,96 @@ namespace RSoft.MacroPad.Forms
             var f = new ConnectionForm(_usb);
             f.ShowDialog();
         }
+
+        private void tsHelp_Click(object sender, EventArgs e)
+        {
+            ShowHelpDialog();
+        }
+
+        #region Workflow Guidance
+
+        private void InitializeWorkflow()
+        {
+            UpdateWorkflowSteps();
+        }
+
+        private void UpdateWorkflowSteps()
+        {
+            // Step 1: Device connected
+            bool deviceConnected = _usb.Connect();
+            UpdateStepLabel(lblStep1, deviceConnected);
+
+            // Step 2: Key selected
+            bool keySelected = keyboardVisual1.SelectedAction != BLL.Infrasturture.Model.InputAction.None;
+            UpdateStepLabel(lblStep2, keySelected && deviceConnected);
+
+            // Step 3: Function configured
+            bool functionConfigured = keySelected;
+            UpdateStepLabel(lblStep3, functionConfigured && keySelected && deviceConnected);
+
+            // Step 4: Ready to send
+            UpdateStepLabel(lblStep4, functionConfigured && keySelected && deviceConnected);
+        }
+
+        private void UpdateStepLabel(Label label, bool active)
+        {
+            label.ForeColor = active ? Color.FromArgb(0, 128, 0) : Color.Gray;
+            label.Font = new Font(label.Font, active ? FontStyle.Bold : FontStyle.Regular);
+        }
+
+        #endregion
+
+        #region Keyboard Shortcuts
+
+        private void MainForm_KeyDown(object sender, KeyEventArgs e)
+        {
+            // F1 - Help
+            if (e.KeyCode == Keys.F1)
+            {
+                ShowHelpDialog();
+                e.Handled = true;
+            }
+            // Alt+1 through Alt+4 for tab selection
+            else if (e.Alt && e.KeyCode >= Keys.D1 && e.KeyCode <= Keys.D4)
+            {
+                int tabIndex = e.KeyCode - Keys.D1;
+                if (tabIndex < 4)
+                {
+                    keyboardFunction1.SelectTab(tabIndex);
+                }
+                e.Handled = true;
+            }
+        }
+
+        private void ShowHelpDialog()
+        {
+            var helpMessage = @"MacroPad Configuration - Quick Help
+
+WORKFLOW:
+  1. Connect your MacroPad device via USB
+  2. Select a key or button from the visual display
+  3. Configure the function using the tabs below
+  4. Send configuration to device (Ctrl+S)
+
+KEYBOARD SHORTCUTS:
+  F1          - Show this help
+  Ctrl+S      - Send configuration to device
+  Alt+1       - LED Configuration tab
+  Alt+2       - Key Sequence tab
+  Alt+3       - Media Keys tab
+  Alt+4       - Mouse Buttons tab
+
+TIPS:
+  • Green steps in Quick Start bar indicate completed steps
+  • Use the Layout menu to switch between keyboard layouts
+  • Click 'Set parameters' to configure device connection
+  • Different layouts support different features (LED colors, delays, etc.)
+
+For more information, visit the project repository.";
+
+            MessageBox.Show(helpMessage, "MacroPad Help", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        #endregion
     }
 }

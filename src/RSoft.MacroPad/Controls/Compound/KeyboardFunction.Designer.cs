@@ -96,7 +96,7 @@
             tabSequence.Padding = new System.Windows.Forms.Padding(4, 3, 4, 3);
             tabSequence.Size = new System.Drawing.Size(1221, 452);
             tabSequence.TabIndex = 0;
-            tabSequence.Text = "Key sequence";
+            tabSequence.Text = "⌨  Key sequence";
             tabSequence.UseVisualStyleBackColor = true;
             // 
             // keyTab1
@@ -122,7 +122,7 @@
             tabMedia.Padding = new System.Windows.Forms.Padding(4, 3, 4, 3);
             tabMedia.Size = new System.Drawing.Size(1221, 452);
             tabMedia.TabIndex = 1;
-            tabMedia.Text = "Media  key";
+            tabMedia.Text = "▶  Media key";
             tabMedia.UseVisualStyleBackColor = true;
             // 
             // mediaKeyTab1
@@ -146,7 +146,7 @@
             tabMouse.Name = "tabMouse";
             tabMouse.Size = new System.Drawing.Size(1221, 452);
             tabMouse.TabIndex = 2;
-            tabMouse.Text = "Mouse";
+            tabMouse.Text = "🖱  Mouse";
             tabMouse.UseVisualStyleBackColor = true;
             // 
             // mouseButtonsTab1
@@ -171,7 +171,7 @@
             tabLed.Padding = new System.Windows.Forms.Padding(4, 3, 4, 3);
             tabLed.Size = new System.Drawing.Size(1237, 489);
             tabLed.TabIndex = 1;
-            tabLed.Text = "LED mode";
+            tabLed.Text = "💡  LED mode";
             tabLed.UseVisualStyleBackColor = true;
             // 
             // ledTab1
